@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { DiagramImage } from "@/components/site/diagram-image";
 import { GuideShell, RelatedTermsBox } from "@/components/site/guide-shell";
+import { PromptCopyBox } from "@/components/site/prompt-copy-box";
 import { isDiagramReady } from "@/lib/diagrams";
 import type { PracticeGuideArticle } from "@/lib/guides";
 import { linkifyTermTitles } from "@/lib/term-linkify";
@@ -60,6 +61,9 @@ export function PracticeGuideArticleView({ article, terms }: PracticeGuideArticl
             const hasBody = section.body.trim().length > 0;
             const hasBullets = (section.bullets?.length ?? 0) > 0;
             const hasBodyAfter = (section.bodyAfter?.trim().length ?? 0) > 0;
+            const promptBody = section.prompt?.body?.trim() ?? "";
+            const hasPrompt = promptBody.length > 0;
+            const contentFollows = hasBullets || hasBodyAfter || hasPrompt;
 
             return (
               <section
@@ -74,21 +78,32 @@ export function PracticeGuideArticleView({ article, terms }: PracticeGuideArticl
                   <DiagramImage diagramKey={section.diagramKey} index={diagramIndex} />
                 ) : null}
                 {hasBody ? (
-                  <p className={`leading-8 text-slate-700 dark:text-slate-200 ${hasBullets || hasBodyAfter ? "mb-3" : ""}`}>
+                  <p className={`leading-8 text-slate-700 dark:text-slate-200 ${contentFollows ? "mb-3" : ""}`}>
                     {linkifyTermTitles(section.body, terms)}
                   </p>
                 ) : null}
                 {hasBullets ? (
-                  <ul className={`list-disc space-y-2 pl-5 text-slate-700 dark:text-slate-200 ${hasBodyAfter ? "mb-3" : ""}`}>
+                  <ul
+                    className={`list-disc space-y-2 pl-5 text-slate-700 dark:text-slate-200 ${hasBodyAfter || hasPrompt ? "mb-3" : ""}`}
+                  >
                     {section.bullets!.map((item) => (
                       <li key={item}>{linkifyTermTitles(item, terms)}</li>
                     ))}
                   </ul>
                 ) : null}
                 {hasBodyAfter ? (
-                  <p className="leading-8 text-slate-700 dark:text-slate-200">
+                  <p
+                    className={`leading-8 text-slate-700 dark:text-slate-200 ${hasPrompt ? "mb-3" : ""}`}
+                  >
                     {linkifyTermTitles(section.bodyAfter!, terms)}
                   </p>
+                ) : null}
+                {hasPrompt ? (
+                  <PromptCopyBox
+                    title={section.prompt!.title}
+                    note={section.prompt!.note}
+                    prompt={promptBody}
+                  />
                 ) : null}
               </section>
             );

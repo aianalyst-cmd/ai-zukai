@@ -1,3 +1,5 @@
+import { SITE_ALT_NAME, SITE_NAME, SITE_TAGLINE } from "@/lib/site-brand";
+
 export const SITE_BASE_URL = "https://b-effect-app.com";
 
 export type FaqPair = {
@@ -80,10 +82,10 @@ export function websiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "5秒でわかるビジネスAI用語集",
-    alternateName: "Butterfly Effect App",
+    name: SITE_NAME,
+    alternateName: SITE_ALT_NAME,
     url: SITE_BASE_URL,
-    description: "実務に直結するAIを最短で理解するビジネス向けAI用語集",
+    description: SITE_TAGLINE,
     inLanguage: "ja",
   };
 }
@@ -92,9 +94,9 @@ export function definedTermSetJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "DefinedTermSet",
-    name: "5秒でわかるビジネスAI用語集",
+    name: "AI基礎用語辞典",
     url: SITE_BASE_URL,
-    description: "ビジネスパーソン向けに、AI関連用語を短時間で理解できるよう整理した用語集",
+    description: "図解活用レシピから回遊できる、AI関連用語の基礎辞典",
   };
 }
 

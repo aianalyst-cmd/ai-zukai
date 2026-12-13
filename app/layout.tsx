@@ -3,11 +3,12 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import Script from "next/script";
 import { SiteFooter } from "@/components/glossary/site-footer";
 import { BackToTop } from "@/components/site/back-to-top";
+import { SITE_NAME, SITE_TAGLINE } from "@/lib/site-brand";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "5秒でわかるビジネスAI用語集",
-  description: "実務に直結するAIの「肝」を最短で理解する",
+  title: SITE_NAME,
+  description: SITE_TAGLINE,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

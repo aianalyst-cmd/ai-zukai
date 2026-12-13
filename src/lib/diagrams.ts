@@ -41,6 +41,52 @@ export const DIAGRAMS = {
     alt: "社内で守るべきAIセキュリティの基本ルールの図解",
     ready: true,
   },
+  // --- 実践レシピ（WebP 配置後に ready: true） ---
+  "recipes/business-document-draft": {
+    file: "recipes-business-document-draft-1.webp",
+    alt: "ビジネス文書ドラフト作成の図解",
+    ready: false,
+  },
+  "recipes/long-text-summary": {
+    file: "recipes-long-text-summary-1.webp",
+    alt: "長文・資料の時短要約の図解",
+    ready: false,
+  },
+  "recipes/study-plan-ideas": {
+    file: "recipes-study-plan-ideas-1.webp",
+    alt: "学習計画とアイデア出しの図解",
+    ready: false,
+  },
+  "recipes/meeting-action-extractor": {
+    file: "recipes-meeting-action-extractor-1.webp",
+    alt: "会議メモからネクストアクション抽出の図解",
+    ready: false,
+  },
+  "recipes/proposal-outline-objections": {
+    file: "recipes-proposal-outline-objections-1.webp",
+    alt: "企画書骨子と反論想定の図解",
+    ready: false,
+  },
+  "recipes/spreadsheet-data-cleanup": {
+    file: "recipes-spreadsheet-data-cleanup-1.webp",
+    alt: "表計算・データ整形の指示文の図解",
+    ready: false,
+  },
+  "recipes/research-compare-memo": {
+    file: "recipes-research-compare-memo-1.webp",
+    alt: "調査・比較メモのたたき台作成の図解",
+    ready: false,
+  },
+  "recipes/beginner-explain-topic": {
+    file: "recipes-beginner-explain-topic-1.webp",
+    alt: "難解テーマの初学者向け解説の図解",
+    ready: false,
+  },
+  "recipes/weekend-plan-simulator": {
+    file: "recipes-weekend-plan-simulator-1.webp",
+    alt: "献立・旅行・休日プランの条件別シミュレーション図解",
+    ready: false,
+  },
   // --- 実践ガイド: 業務効率化テクニック ---
   "guides/productivity-techniques/technique-1": {
     file: "guides-productivity-techniques-technique-1.webp",

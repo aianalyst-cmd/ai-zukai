@@ -1,6 +1,9 @@
 import Link from "next/link";
 
+import { SITE_ALT_NAME, SITE_NAME } from "@/lib/site-brand";
+
 const FOOTER_LINKS = [
+  { href: "/#home-recipes-heading", label: "活用レシピ" },
   { href: "/guides", label: "学習ガイド" },
   { href: "/privacy", label: "プライバシーポリシー" },
   { href: "/about", label: "運営者情報・免責事項" },
@@ -26,7 +29,7 @@ export function SiteFooter() {
           免責事項：当サイトの情報は一般的な解説を目的としており、最新の技術動向を保証するものではありません。
         </p>
         <p className="mt-2 text-center text-xs">
-          © {new Date().getFullYear()} 5秒でわかるビジネスAI用語集（Butterfly Effect App）
+          © {new Date().getFullYear()} {SITE_NAME}（{SITE_ALT_NAME}）
         </p>
       </div>
     </footer>

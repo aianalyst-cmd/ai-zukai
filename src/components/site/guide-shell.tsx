@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SITE_ALT_NAME, SITE_NAME } from "@/lib/site-brand";
 
 type GuideShellProps = {
   title: string;
@@ -18,7 +19,7 @@ export function GuideShell({
       <header className="bg-slate-900 py-8 text-center text-white shadow-md">
         <div className="mx-auto max-w-3xl px-4">
           <p className="mb-2 text-xs tracking-wide text-slate-300">
-            5秒でわかるビジネスAI用語集（Butterfly Effect App）
+            {SITE_NAME}（{SITE_ALT_NAME}）
           </p>
           <p className="mb-3">
             <Link

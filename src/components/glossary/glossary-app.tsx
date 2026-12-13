@@ -9,15 +9,23 @@ import { HomeInsightBar } from "@/components/glossary/home-insight-bar";
 import { RequestForm } from "@/components/glossary/request-form";
 import { SiteHeader } from "@/components/glossary/site-header";
 import { TermList } from "@/components/glossary/term-list";
+import { RecipeHomeSection } from "@/components/site/recipe-home-section";
 import { useGlossary } from "@/hooks/use-glossary";
+import type { Recipe } from "@/lib/recipes";
+import { DICTIONARY_NAME } from "@/lib/site-brand";
 import type { CategoryFilter, GlossaryTerm } from "@/types/glossary";
 
 type GlossaryAppProps = {
   initialTerms: GlossaryTerm[];
   initialCategory?: CategoryFilter;
+  recipes?: readonly Recipe[];
 };
 
-export function GlossaryApp({ initialTerms, initialCategory = "all" }: GlossaryAppProps) {
+export function GlossaryApp({
+  initialTerms,
+  initialCategory = "all",
+  recipes = [],
+}: GlossaryAppProps) {
   const glossary = useGlossary(initialTerms, initialCategory);
 
   return (
@@ -47,39 +55,53 @@ export function GlossaryApp({ initialTerms, initialCategory = "all" }: GlossaryA
           </p>
         )}
 
-        <HomeInsightBar
-          percent={glossary.percent}
-          total={glossary.total}
-          readCount={glossary.readCount}
-          message={glossary.message}
-          dailyTerm={glossary.dailyTerm}
-          onShareProgress={glossary.shareProgress}
-          onShareTerm={glossary.shareTerm}
-        />
+        {/* 主役：実践AI活用レシピ */}
+        {recipes.length > 0 ? <RecipeHomeSection recipes={recipes} /> : null}
 
-        <GlossaryFilters
-          terms={glossary.terms}
-          query={glossary.query}
-          category={glossary.category}
-          resultCount={glossary.filtered.length}
-          onQueryChange={glossary.setQuery}
-          onCategoryChange={glossary.setCategory}
-        />
+        {/* サブ資産：AI基礎用語辞典 */}
+        <section id="dictionary" className="scroll-mt-20 border-t border-slate-200 pt-8 dark:border-slate-700">
+          <div className="mb-4">
+            <p className="mb-1 text-xs font-bold tracking-wide text-blue-600 uppercase dark:text-blue-400">
+              サブコンテンツ
+            </p>
+            <h2 className="text-lg font-bold text-slate-900 dark:text-slate-50">{DICTIONARY_NAME}</h2>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+              レシピやガイドで出てきた言葉を、短時間で確認できます。
+            </p>
+          </div>
 
-        <FavoritesSection
-          items={glossary.favorites}
-          favoriteIds={glossary.favoriteIds}
-          readIds={glossary.readIds}
-          isAdmin={glossary.isAdmin}
-          isLoggedIn={glossary.user != null}
-          onToggleFavorite={glossary.toggleFavorite}
-          onToggleRead={glossary.toggleRead}
-          onMarkRead={glossary.markRead}
-          onEdit={glossary.startEdit}
-          onDelete={glossary.deleteTerm}
-        />
+          <HomeInsightBar
+            percent={glossary.percent}
+            total={glossary.total}
+            readCount={glossary.readCount}
+            message={glossary.message}
+            dailyTerm={glossary.dailyTerm}
+            onShareProgress={glossary.shareProgress}
+            onShareTerm={glossary.shareTerm}
+          />
 
-        <section>
+          <GlossaryFilters
+            terms={glossary.terms}
+            query={glossary.query}
+            category={glossary.category}
+            resultCount={glossary.filtered.length}
+            onQueryChange={glossary.setQuery}
+            onCategoryChange={glossary.setCategory}
+          />
+
+          <FavoritesSection
+            items={glossary.favorites}
+            favoriteIds={glossary.favoriteIds}
+            readIds={glossary.readIds}
+            isAdmin={glossary.isAdmin}
+            isLoggedIn={glossary.user != null}
+            onToggleFavorite={glossary.toggleFavorite}
+            onToggleRead={glossary.toggleRead}
+            onMarkRead={glossary.markRead}
+            onEdit={glossary.startEdit}
+            onDelete={glossary.deleteTerm}
+          />
+
           <TermList
             items={glossary.filtered}
             favoriteIds={glossary.favoriteIds}

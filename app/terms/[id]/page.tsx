@@ -19,6 +19,7 @@ import {
   faqPageJsonLd,
   parseFaqPairs,
 } from "@/lib/seo";
+import { DICTIONARY_NAME, SITE_ALT_NAME, SITE_NAME } from "@/lib/site-brand";
 
 /** Supabase の追加・更新を再デプロイなしで反映（最大1時間） */
 export const revalidate = 3600;
@@ -178,16 +179,16 @@ function UseCasesList({ body }: { body: string }) {
 export async function generateMetadata({ params }: TermPageProps): Promise<Metadata> {
   const id = parseTermId((await params).id);
   if (id == null) {
-    return { title: "用語が見つかりません | 5秒でわかるビジネスAI用語集" };
+    return { title: `用語が見つかりません | ${SITE_NAME}` };
   }
 
   try {
     const term = await fetchTermById(id);
     if (!term) {
-      return { title: "用語が見つかりません | 5秒でわかるビジネスAI用語集" };
+      return { title: `用語が見つかりません | ${SITE_NAME}` };
     }
 
-    const title = `${term.title}とは？活用シーン・違いを解説 | 5秒でわかるビジネスAI用語集`;
+    const title = `${term.title}とは？活用シーン・違いを解説 | ${DICTIONARY_NAME}`;
     const url = `${SITE_BASE_URL}${termCanonicalPath(term.id)}`;
 
     return {
@@ -200,12 +201,12 @@ export async function generateMetadata({ params }: TermPageProps): Promise<Metad
         title,
         description: term.summary,
         url,
-        siteName: "5秒でわかるビジネスAI用語集",
+        siteName: SITE_NAME,
         type: "article",
       },
     };
   } catch {
-    return { title: "5秒でわかるビジネスAI用語集" };
+    return { title: SITE_NAME };
   }
 }
 
@@ -268,7 +269,13 @@ export default async function TermDetailPage({ params }: TermPageProps) {
         <div className="mx-auto max-w-3xl px-4">
           <p className="mb-2 text-xs tracking-wide text-slate-300">
             <Link href="/" className="transition-colors hover:text-white">
-              5秒でわかるビジネスAI用語集（Butterfly Effect App）
+              {SITE_NAME}（{SITE_ALT_NAME}）
+            </Link>
+            <span className="mx-1.5 text-slate-500" aria-hidden="true">
+              /
+            </span>
+            <Link href="/#dictionary" className="transition-colors hover:text-white">
+              {DICTIONARY_NAME}
             </Link>
           </p>
           <p className="mb-3">

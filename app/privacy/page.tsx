@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { StaticPageShell } from "@/components/site/static-page-shell";
+import { SITE_ALT_NAME, SITE_NAME } from "@/lib/site-brand";
 
 export const metadata: Metadata = {
-  title: "プライバシーポリシー | 5秒でわかるビジネスAI用語集",
-  description:
-    "5秒でわかるビジネスAI用語集（Butterfly Effect App）のプライバシーポリシーです。広告配信・アクセス解析・Cookieの取り扱いについて記載しています。",
+  title: `プライバシーポリシー | ${SITE_NAME}`,
+  description: `${SITE_NAME}（${SITE_ALT_NAME}）のプライバシーポリシーです。広告配信・アクセス解析・Cookieの取り扱いについて記載しています。`,
 };
 
 export default function PrivacyPage() {
@@ -16,7 +16,7 @@ export default function PrivacyPage() {
     >
       <div className="space-y-6 text-sm leading-7 text-slate-700 dark:text-slate-200">
         <p>
-          5秒でわかるビジネスAI用語集（Butterfly Effect App）（以下、「当サイト」）は、ご利用いただく皆様のプライバシーを尊重し、取得した情報を適切に取り扱います。本ポリシーは、当サイトにおける個人情報および関連データの取扱い方針を定めるものです。
+          {SITE_NAME}（{SITE_ALT_NAME}）（以下、「当サイト」）は、ご利用いただく皆様のプライバシーを尊重し、取得した情報を適切に取り扱います。本ポリシーは、当サイトにおける個人情報および関連データの取扱い方針を定めるものです。
         </p>
 
         <section>

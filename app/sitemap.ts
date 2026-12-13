@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { GUIDES, guidePath } from "@/lib/guides";
+import { getAllRecipes, recipePath } from "@/lib/recipes";
 import { fetchTermSitemapEntries } from "@/lib/terms-server";
 
 const BASE_URL = "https://b-effect-app.com";
@@ -14,6 +15,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily",
       priority: 1,
     },
+    ...getAllRecipes().map((recipe) => ({
+      url: `${BASE_URL}${recipePath(recipe.slug)}`,
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+    })),
     {
       url: `${BASE_URL}/guides`,
       changeFrequency: "monthly",

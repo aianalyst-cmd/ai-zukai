@@ -3,13 +3,14 @@ import Link from "next/link";
 import { GuideTocAccordion, type GuideTocItem } from "@/components/GuideTocAccordion";
 import { GuideShell } from "@/components/site/guide-shell";
 import { GUIDES, guideAnchorId, guidePath } from "@/lib/guides";
+import { DICTIONARY_NAME, SITE_NAME } from "@/lib/site-brand";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "学習ガイド | 5秒でわかるビジネスAI用語集",
+  title: `学習ガイド | ${SITE_NAME}`,
   description:
-    "ビジネスパーソン向けのオリジナルAI学習ガイド一覧。学習ロードマップ、プロンプト基礎、セキュリティルール、実践テクニック、導入リスク対策を実務目線で解説します。",
+    "AI活用を始めたい人向けの学習ガイド一覧。学習の順番、プロンプトの基礎、セキュリティ、実践テクニック、導入リスクを図解メディアの視点で解説します。",
 };
 
 export default function GuidesIndexPage() {
@@ -21,12 +22,14 @@ export default function GuidesIndexPage() {
   return (
     <GuideShell
       title="学習ガイド"
-      description="用語集だけでは届かない「使い方」と「学び方」を、オリジナル解説でまとめました"
+      description="図解レシピとあわせて、「学び方」と「使い方」を深掘りできます"
       showGuidesIndexLink={false}
     >
       <div className="space-y-6 text-sm leading-7 text-slate-700 dark:text-slate-200">
         <p>
-          当サイトの学習ガイドは、忙しいビジネスパーソンが最短で実務に活かせるよう、用語の意味だけでなく「どの順番で学ぶか」「どう指示するか」「どこに気をつけるか」まで整理した解説です。気になるテーマから読み進め、記事内の用語リンクで理解を深めてください。
+          学習ガイドは、仕事・学習・日常など幅広い場面でAIを使い始めたい人向けに、「どの順番で学ぶか」「どう指示するか」「どこに気をつけるか」を整理した解説です。トップの実践AI活用レシピとあわせて読み、気になる言葉は
+          {DICTIONARY_NAME}
+          の関連用語リンクから確認してください。
         </p>
 
         <GuideTocAccordion items={tocItems} />

@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { StaticPageShell } from "@/components/site/static-page-shell";
 import { formatLastUpdatedJa } from "@/lib/site-date";
+import { DICTIONARY_NAME, SITE_ALT_NAME, SITE_NAME, SITE_TAGLINE } from "@/lib/site-brand";
 
 export const metadata: Metadata = {
-  title: "運営者情報・免責事項 | 5秒でわかるビジネスAI用語集",
-  description:
-    "5秒でわかるビジネスAI用語集（Butterfly Effect App）の運営目的、編集方針、著作権、免責事項についてご案内します。",
+  title: `運営者情報・免責事項 | ${SITE_NAME}`,
+  description: `${SITE_NAME}（${SITE_ALT_NAME}）の運営目的、編集方針、著作権、免責事項についてご案内します。`,
 };
 
 export default function AboutPage() {
@@ -18,20 +18,26 @@ export default function AboutPage() {
       <div className="space-y-6 text-sm leading-7 text-slate-700 dark:text-slate-200">
         <section>
           <h2 className="mb-2 text-base font-bold text-slate-900 dark:text-blue-400">サイト名</h2>
-          <p>5秒でわかるビジネスAI用語集（Butterfly Effect App）</p>
+          <p>
+            {SITE_NAME}（{SITE_ALT_NAME}）
+            <br />
+            <span className="text-slate-600 dark:text-slate-300">{SITE_TAGLINE}</span>
+          </p>
         </section>
 
         <section>
           <h2 className="mb-2 text-base font-bold text-slate-900 dark:text-blue-400">運営目的</h2>
           <p>
-            当サイトは、ビジネスパーソンが実務で必要となるAI関連用語を、短時間で正確に理解できるよう解説することを目的としています。専門用語のハードルを下げ、学習・業務・意思決定の効率化に役立つWebメディアを目指しています。
+            当サイトは、仕事・学習・日常・創作など、AIの活用を始めたいすべての人が、時短技とプロンプトを図解でわかりやすく学べるメディアを目指しています。主役は「図解＋コピペ用プロンプト＋実践手順・コツ」で構成した実践AI活用レシピです。あわせて既存のAI用語解説を
+            {DICTIONARY_NAME}
+            として残し、レシピやガイドから関連用語へリンクして理解を深められる構成にしています。
           </p>
         </section>
 
         <section>
           <h2 className="mb-2 text-base font-bold text-slate-900 dark:text-blue-400">開発背景</h2>
           <p>
-            当サイトは、プログラミングを学ぶ大学生が個人開発として運営する学習メディアです。開発者自身がAIを学ぶ過程で、「専門用語が難しすぎて、実際にどう使うのかイメージできない」と感じた経験を出発点にしています。専門家を装うのではなく、学習者目線の分かりやすさを大切にしながら、用語の本質を短時間で掴める解説を目指しています。
+            当サイトは、プログラミングを学ぶ大学生が個人開発として運営する学習メディアです。開発者自身がAIを学ぶ過程で、「専門用語が難しすぎて、実際にどう使うのかイメージできない」と感じた経験を出発点にしています。専門家を装うのではなく、学習者目線の分かりやすさを大切にしながら、図解とすぐ試せるプロンプトで「使える実感」につながる解説を目指しています。
           </p>
         </section>
 
@@ -40,7 +46,7 @@ export default function AboutPage() {
             情報の正確性と検証ルール（編集方針）
           </h2>
           <p>
-          当サイトでは、各AI企業の公式ドキュメント（OpenAI、Anthropic、Google、Meta等）や公的機関（経済産業省・総務省・IPAなど）の一次情報を参照することを基本方針とし、プログラミングを学ぶ開発者自身の学習・実務視点から、ビジネスパーソンが短時間で本質を掴める言葉へ整理して解説しています。また、AI技術や関連サービスは日々急速にアップデートされるため、公開後も定期的な内容の見直し・事実確認を行い、最新動向に合わせた継続的な修正・改善に取り組んでいます。
+            当サイトでは、各AI企業の公式ドキュメント（OpenAI、Anthropic、Google、Meta等）や公的機関（経済産業省・総務省・IPAなど）の一次情報を参照することを基本方針とし、プログラミングを学ぶ開発者自身の学習・実務視点から、初めての人でも短時間で本質を掴める言葉へ整理して解説しています。また、AI技術や関連サービスは日々急速にアップデートされるため、公開後も定期的な内容の見直し・事実確認を行い、最新動向に合わせた継続的な修正・改善に取り組んでいます。
           </p>
         </section>
 

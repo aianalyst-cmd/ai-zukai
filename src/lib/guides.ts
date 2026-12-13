@@ -17,6 +17,16 @@ export type RelatedGuideTerm = {
   title: string;
 };
 
+/** ガイド記事内のコピペ用プロンプト（未設定なら描画スキップ） */
+export type GuidePrompt = {
+  /** 枠の見出し（省略時は「コピペ用プロンプト」） */
+  title?: string;
+  /** コピー対象の本文 */
+  body: string;
+  /** 対象ツール・用途などの短い補足 */
+  note?: string;
+};
+
 export type GuideSection = {
   id: string;
   heading: string;
@@ -28,6 +38,8 @@ export type GuideSection = {
   bodyAfter?: string;
   /** `src/lib/diagrams.ts` のキー。ready:false / 未配置でも表示はスキップされる */
   diagramKey?: DiagramKey;
+  /** ワンクリックコピー用プロンプト（任意） */
+  prompt?: GuidePrompt;
 };
 
 export type PracticeGuideArticle = {
@@ -157,6 +169,13 @@ export const PRACTICE_GUIDES: readonly PracticeGuideArticle[] = [
         ],
         bodyAfter:
           "具体例：「あなたはBtoB営業の企画担当です。中小製造業向けに、生成AI導入の提案骨子を800字以内で作成してください。専門用語は最小限にし、見出し付きで出力してください。」のように書くと、レビューしやすい成果物が返りやすくなります。最初は長く感じても、型があると修正が速いです。うまくいかないときは、目的か制約のどちらかが足りないことが多いので、そこから見直してください。",
+        prompt: {
+          title: "基本の型サンプル（提案骨子）",
+          note: "用途：企画のたたき台／対象：ChatGPT・Claude など",
+          body: `あなたはBtoB営業の企画担当です。
+中小製造業向けに、生成AI導入の提案骨子を800字以内で作成してください。
+専門用語は最小限にし、見出し付きで出力してください。`,
+        },
       },
       {
         id: "prompt-techniques",
@@ -269,6 +288,16 @@ export const PRACTICE_GUIDES: readonly PracticeGuideArticle[] = [
         heading: "2. 考える順番を指示する（CoT：思考の連鎖）",
         body: "複雑な企画立案やデータ分析を頼むときは、指示の最後に「ステップバイステップで論理的に考えてから結論を出してください」と一言添えます。AIに途中経過を書き出させることで、計算ミスや論理の飛躍（ハルシネーション）を大幅に防げます。",
         diagramKey: "guides/productivity-techniques/technique-2",
+        prompt: {
+          title: "CoT（思考の連鎖）サンプル",
+          note: "用途：企画・分析の下調べ／結論の前に観点整理を強制する",
+          body: `次のテーマについて検討してください。
+結論を出す前に、検討観点をステップバイステップで論理的に整理し、その後に結論と根拠を書いてください。
+わからない点は「不明」と明記し、事実と推測を分けてください。
+
+【テーマ】
+（ここにテーマを書く）`,
+        },
       },
       {
         id: "technique-3",

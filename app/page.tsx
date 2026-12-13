@@ -1,4 +1,5 @@
 import { TermsExplorer } from "@/components/TermsExplorer";
+import { getAllRecipes } from "@/lib/recipes";
 import { definedTermSetJsonLd, websiteJsonLd } from "@/lib/seo";
 import { fetchAllTerms } from "@/lib/terms-server";
 
@@ -7,10 +8,11 @@ export const revalidate = 300;
 
 export default async function Page() {
   const terms = await fetchAllTerms();
+  const recipes = getAllRecipes();
   const websiteLd = websiteJsonLd();
   const termSetLd = definedTermSetJsonLd();
 
-  // 初回HTMLには全用語を含め、?category= 絞り込みはクライアントで同期する（SEO/SSR優先）
+  // レシピを主役に、用語はサブ資産として初回HTMLに載せる（SEO/SSR優先）
   return (
     <>
       <script
@@ -21,7 +23,7 @@ export default async function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(termSetLd) }}
       />
-      <TermsExplorer initialTerms={terms} initialCategory="all" />
+      <TermsExplorer initialTerms={terms} initialCategory="all" recipes={recipes} />
     </>
   );
 }

@@ -7,6 +7,8 @@ type PromptCopyBoxProps = {
   prompt: string;
   /** 任意の見出し */
   title?: string;
+  /** 対象ツール・用途などの短い補足 */
+  note?: string;
   className?: string;
 };
 
@@ -42,9 +44,10 @@ async function copyText(text: string): Promise<boolean> {
  * ワンクリックでプロンプト本文をコピーできる枠。
  * ガイド記事などへの埋め込み用（ページ本体への組み込みは別途）。
  */
-export function PromptCopyBox({ prompt, title, className = "" }: PromptCopyBoxProps) {
+export function PromptCopyBox({ prompt, title, note, className = "" }: PromptCopyBoxProps) {
   const titleId = useId();
   const bodyId = useId();
+  const noteId = useId();
   const [copied, setCopied] = useState(false);
   const [failed, setFailed] = useState(false);
   const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -76,7 +79,7 @@ export function PromptCopyBox({ prompt, title, className = "" }: PromptCopyBoxPr
     <section
       className={`overflow-hidden rounded-[10px] border border-slate-200 bg-slate-50/80 dark:border-slate-700 dark:bg-slate-900/50 ${className}`.trim()}
       aria-labelledby={title ? titleId : undefined}
-      aria-describedby={bodyId}
+      aria-describedby={note ? `${noteId} ${bodyId}` : bodyId}
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-3 py-2.5 dark:border-slate-700 sm:px-4">
         {title ? (
@@ -103,6 +106,15 @@ export function PromptCopyBox({ prompt, title, className = "" }: PromptCopyBoxPr
           {copied ? "コピーしました" : "コピー"}
         </button>
       </div>
+
+      {note ? (
+        <p
+          id={noteId}
+          className="border-b border-slate-200 px-3 py-2 text-xs leading-5 text-slate-500 dark:border-slate-700 dark:text-slate-400 sm:px-4"
+        >
+          {note}
+        </p>
+      ) : null}
 
       <pre
         id={bodyId}
