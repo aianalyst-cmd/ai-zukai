@@ -2,8 +2,8 @@ import { TermsExplorer } from "@/components/TermsExplorer";
 import { definedTermSetJsonLd, websiteJsonLd } from "@/lib/seo";
 import { fetchAllTerms } from "@/lib/terms-server";
 
-/** Supabase の追加・更新を再デプロイなしで反映（最大1時間） */
-export const revalidate = 3600;
+/** Supabase の追加・更新を再デプロイなしで反映（最大5分） */
+export const revalidate = 300;
 
 export default async function Page() {
   const terms = await fetchAllTerms();
