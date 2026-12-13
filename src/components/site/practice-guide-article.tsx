@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { DiagramImage } from "@/components/site/diagram-image";
+import { GuideShell, RelatedTermsBox } from "@/components/site/guide-shell";
+import { isDiagramReady } from "@/lib/diagrams";
 import type { PracticeGuideArticle } from "@/lib/guides";
 import { linkifyTermTitles } from "@/lib/term-linkify";
 import type { TermSummary } from "@/lib/terms-server";
-import { GuideShell } from "@/components/site/guide-shell";
 
 type PracticeGuideArticleViewProps = {
   article: PracticeGuideArticle;
@@ -10,6 +12,15 @@ type PracticeGuideArticleViewProps = {
 };
 
 export function PracticeGuideArticleView({ article, terms }: PracticeGuideArticleViewProps) {
+  const heroReady = isDiagramReady(article.heroDiagramKey);
+  // ready な図解だけ通し番号を付け、1枚目 eager / 以降 lazy にする（ヒーローを0番扱い）
+  const readyDiagramOrder = [
+    ...(heroReady && article.heroDiagramKey ? [article.heroDiagramKey] : []),
+    ...article.sections
+      .map((section) => section.diagramKey)
+      .filter((key): key is NonNullable<typeof key> => isDiagramReady(key)),
+  ];
+
   return (
     <GuideShell title={article.title} description={article.description}>
       <div className="space-y-8 text-sm leading-7 text-slate-700 dark:text-slate-200">
@@ -32,26 +43,61 @@ export function PracticeGuideArticleView({ article, terms }: PracticeGuideArticl
           </ol>
         </nav>
 
+        {heroReady && article.heroDiagramKey ? (
+          <DiagramImage diagramKey={article.heroDiagramKey} index={0} />
+        ) : null}
+
         <section>
           <p className="leading-8">{linkifyTermTitles(article.intro, terms)}</p>
         </section>
 
         <div className="space-y-4">
-          {article.sections.map((section) => (
-            <section
-              key={section.id}
-              id={section.id}
-              className="scroll-mt-24 rounded-[10px] border border-slate-200 bg-slate-50/70 p-5 dark:border-slate-700 dark:bg-slate-900/40"
-            >
-              <h2 className="mb-3 text-base font-bold text-slate-900 dark:text-blue-400">
-                {linkifyTermTitles(section.heading, terms)}
-              </h2>
-              <p className="leading-8 text-slate-700 dark:text-slate-200">
-                {linkifyTermTitles(section.body, terms)}
-              </p>
-            </section>
-          ))}
+          {article.sections.map((section) => {
+            const diagramIndex =
+              section.diagramKey != null
+                ? readyDiagramOrder.indexOf(section.diagramKey)
+                : -1;
+            const hasBody = section.body.trim().length > 0;
+            const hasBullets = (section.bullets?.length ?? 0) > 0;
+            const hasBodyAfter = (section.bodyAfter?.trim().length ?? 0) > 0;
+
+            return (
+              <section
+                key={section.id}
+                id={section.id}
+                className="scroll-mt-24 rounded-[10px] border border-slate-200 bg-slate-50/70 p-5 dark:border-slate-700 dark:bg-slate-900/40"
+              >
+                <h2 className="mb-3 text-base font-bold text-slate-900 dark:text-blue-400">
+                  {linkifyTermTitles(section.heading, terms)}
+                </h2>
+                {section.diagramKey && diagramIndex >= 0 ? (
+                  <DiagramImage diagramKey={section.diagramKey} index={diagramIndex} />
+                ) : null}
+                {hasBody ? (
+                  <p className={`leading-8 text-slate-700 dark:text-slate-200 ${hasBullets || hasBodyAfter ? "mb-3" : ""}`}>
+                    {linkifyTermTitles(section.body, terms)}
+                  </p>
+                ) : null}
+                {hasBullets ? (
+                  <ul className={`list-disc space-y-2 pl-5 text-slate-700 dark:text-slate-200 ${hasBodyAfter ? "mb-3" : ""}`}>
+                    {section.bullets!.map((item) => (
+                      <li key={item}>{linkifyTermTitles(item, terms)}</li>
+                    ))}
+                  </ul>
+                ) : null}
+                {hasBodyAfter ? (
+                  <p className="leading-8 text-slate-700 dark:text-slate-200">
+                    {linkifyTermTitles(section.bodyAfter!, terms)}
+                  </p>
+                ) : null}
+              </section>
+            );
+          })}
         </div>
+
+        {article.relatedTerms && article.relatedTerms.length > 0 ? (
+          <RelatedTermsBox terms={[...article.relatedTerms]} />
+        ) : null}
 
         <div className="pt-2">
           <Link
