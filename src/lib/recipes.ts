@@ -78,7 +78,7 @@ export const RECIPES: readonly Recipe[] = [
     summary: "決定事項・未決・次アクションに自動整理。コピーしてすぐ使えます。",
     genre: "work",
     readingMinutes: 4,
-    heroDiagramKey: "guides/prompt-basics/hero",
+    heroDiagramKey: "recipes/meeting-minutes-summary",
     intro:
       "会議後にメモが散らばっていませんか。役割・出力形式を固定したプロンプトを使うと、共有しやすい議事録に一気に整えられます。登録不要でコピーして試せます。",
     promptTitle: "議事録整理プロンプト",
@@ -119,7 +119,7 @@ export const RECIPES: readonly Recipe[] = [
     summary: "良い例を2〜3個見せるだけで、社内トーンに近い文面が安定します。",
     genre: "automation",
     readingMinutes: 5,
-    heroDiagramKey: "guides/ai-roadmap/roadmap",
+    heroDiagramKey: "recipes/few-shot-email",
     intro:
       "「いい感じに返信して」ではばらつきます。過去の理想メールを数通見せるフューショットなら、文体と構成を短時間で揃えられます。",
     promptTitle: "フューショット返信プロンプト",
@@ -162,7 +162,7 @@ export const RECIPES: readonly Recipe[] = [
     summary: "シャドーAIを防ぎつつ、安全に使い始めるための実践チェック。",
     genre: "daily",
     readingMinutes: 4,
-    heroDiagramKey: "guides/security-rules/hero",
+    heroDiagramKey: "recipes/safe-input-checklist",
     intro:
       "便利さの裏で、個人アカウントへの機密入力が起きがちです。禁止リストと前処理の型を先に持つと、安心して活用を広げられます。",
     promptTitle: "入力前セルフチェック用プロンプト",

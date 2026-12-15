@@ -42,6 +42,21 @@ export const DIAGRAMS = {
     ready: true,
   },
   // --- 実践レシピ（WebP 配置後に ready: true） ---
+  "recipes/meeting-minutes-summary": {
+    file: "meeting-minutes-summary-prompt.webp",
+    alt: "会議メモを3分で整理する議事録プロンプトの図解",
+    ready: true,
+  },
+    "recipes/few-shot-email": {
+    file: "few-shot-email-reply.webp",
+    alt: "フューショット術の図解",
+    ready: true,
+  },
+    "recipes/safe-input-checklist": {
+    file: "safe-input-checklist-3steps.webp",
+    alt: "情報漏洩を防ぐ「入れていい？」チェックリストの図解",
+    ready: true,
+  },
   "recipes/business-document-draft": {
     file: "recipes-business-document-draft-1.webp",
     alt: "ビジネス文書ドラフト作成の図解",
