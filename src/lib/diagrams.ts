@@ -58,19 +58,19 @@ export const DIAGRAMS = {
     ready: true,
   },
   "recipes/business-document-draft": {
-    file: "recipes-business-document-draft-1.webp",
+    file: "business-document-draft.webp",
     alt: "ビジネス文書ドラフト作成の図解",
-    ready: false,
+    ready: true,
   },
   "recipes/long-text-summary": {
-    file: "recipes-long-text-summary-1.webp",
+    file: "long-text-summary-prompt.webp",
     alt: "長文・資料の時短要約の図解",
-    ready: false,
+    ready: true,
   },
   "recipes/study-plan-ideas": {
-    file: "recipes-study-plan-ideas-1.webp",
+    file: "study-plan-brainstorm.webp",
     alt: "学習計画とアイデア出しの図解",
-    ready: false,
+    ready: true,
   },
   "recipes/meeting-action-extractor": {
     file: "recipes-meeting-action-extractor-1.webp",
