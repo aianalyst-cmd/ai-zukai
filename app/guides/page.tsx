@@ -55,6 +55,33 @@ export default function GuidesIndexPage() {
             </li>
           ))}
         </ul>
+
+        <aside className="rounded-[10px] border border-dashed border-slate-300 bg-slate-50/60 p-4 dark:border-slate-600 dark:bg-slate-900/40">
+          <p className="mb-2 text-xs font-bold tracking-wide text-slate-500 uppercase dark:text-slate-400">
+            需要検証中のデジタルキット
+          </p>
+          <p className="mb-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
+            商品は未完成です。興味がある方は各ページから無料サンプル希望をお送りください。
+          </p>
+          <ul className="space-y-2 text-sm">
+            <li>
+              <Link
+                href="/validation/excel-kit"
+                className="font-medium text-blue-600 underline-offset-2 hover:underline dark:text-blue-400"
+              >
+                Excel関数・検証キット（需要検証） →
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/validation/sidejob-kit"
+                className="font-medium text-blue-600 underline-offset-2 hover:underline dark:text-blue-400"
+              >
+                副業案件の採算診断キット（需要検証） →
+              </Link>
+            </li>
+          </ul>
+        </aside>
       </div>
     </GuideShell>
   );
