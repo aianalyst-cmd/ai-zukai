@@ -73,19 +73,19 @@ export const DIAGRAMS = {
     ready: true,
   },
   "recipes/meeting-action-extractor": {
-    file: "recipes-meeting-action-extractor-1.webp",
+    file: "meeting-action-extractor.webp",
     alt: "会議メモからネクストアクション抽出の図解",
-    ready: false,
+    ready: true,
   },
   "recipes/proposal-outline-objections": {
-    file: "recipes-proposal-outline-objections-1.webp",
+    file: "proposal-outline-objections.webp",
     alt: "企画書骨子と反論想定の図解",
-    ready: false,
+    ready: true,
   },
   "recipes/spreadsheet-data-cleanup": {
-    file: "recipes-spreadsheet-data-cleanup-1.webp",
+    file: "spreadsheet-data-cleanup.webp",
     alt: "表計算・データ整形の指示文の図解",
-    ready: false,
+    ready: true,
   },
   "recipes/research-compare-memo": {
     file: "recipes-research-compare-memo-1.webp",
