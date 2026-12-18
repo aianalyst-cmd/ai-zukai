@@ -102,7 +102,42 @@ export const DIAGRAMS = {
     alt: "献立・旅行・休日プランの条件別シミュレーション図解",
     ready: true,
   },
+  "recipes/cot-step-by-step": {
+    file: "guides-productivity-techniques-technique-2.webp",
+    alt: "検討観点から結論・根拠・不明点まで段階的に整理するCoTの図解",
+    ready: true,
+  },
+  "recipes/goal-seek-prompt": {
+    file: "guides-productivity-techniques-technique-3.webp",
+    alt: "ゴールからAIが逆算質問するゴールシークプロンプトの図解",
+    ready: true,
+  },
+  "recipes/prompt-template-builder": {
+    file: "guides-productivity-techniques-technique-5.webp",
+    alt: "定型業務を役割・前提・出力形式・入力欄で社内テンプレート化する図解",
+    ready: true,
+  },
+  "recipes/hallucination-fact-check": {
+    file: "guides-ai-risks-risk-3.webp",
+    alt: "AI回答から要検証箇所を洗い出し一次情報で照合する流れの図解",
+    ready: true,
+  },
+  "recipes/shadow-ai-safe-check": {
+    file: "guides-ai-risks-risk-1.webp",
+    alt: "機密を貼らずにAI利用可否と申請メモを整理するシャドーAI防止の図解",
+    ready: true,
+  },
+  "recipes/data-privacy-masking": {
+    file: "guides-ai-risks-risk-2.webp",
+    alt: "項目構成から伏せ字・仮名化ルール表と入力前確認シートを作る図解",
+    ready: true,
+  },
   // --- 実践ガイド: 業務効率化テクニック ---
+  "guides/productivity-techniques/technique-1": {
+    file: "guides-productivity-techniques-technique-1.webp",
+    alt: "フューショットプロンプティングの図解",
+    ready: false,
+  },
   "guides/productivity-techniques/technique-2": {
     file: "guides-productivity-techniques-technique-2.webp",
     alt: "CoT（思考の連鎖）の図解",
