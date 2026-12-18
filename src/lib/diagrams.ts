@@ -103,56 +103,51 @@ export const DIAGRAMS = {
     ready: true,
   },
   // --- 実践ガイド: 業務効率化テクニック ---
-  "guides/productivity-techniques/technique-1": {
-    file: "guides-productivity-techniques-technique-1.webp",
-    alt: "フローショットプロンティングの図解",
-    ready: false,
-  },
   "guides/productivity-techniques/technique-2": {
     file: "guides-productivity-techniques-technique-2.webp",
     alt: "CoT（思考の連鎖）の図解",
-    ready: false,
+    ready: true,
   },
   "guides/productivity-techniques/technique-3": {
     file: "guides-productivity-techniques-technique-3.webp",
     alt: "ゴールシークプロンプトの図解",
-    ready: false,
+    ready: true,
   },
   "guides/productivity-techniques/technique-4": {
     file: "guides-productivity-techniques-technique-4.webp",
     alt: "RAG（検索拡張生成）の図解",
-    ready: false,
+    ready: true,
   },
   "guides/productivity-techniques/technique-5": {
     file: "guides-productivity-techniques-technique-5.webp",
     alt: "プロンプトテンプレートの図解",
-    ready: false,
+    ready: true,
   },
   // --- 実践ガイド: 導入リスク ---
   "guides/ai-risks/risk-1": {
     file: "guides-ai-risks-risk-1.webp",
     alt: "シャドーAIによる情報漏洩リスクの図解",
-    ready: false,
+    ready: true,
   },
   "guides/ai-risks/risk-2": {
     file: "guides-ai-risks-risk-2.webp",
     alt: "入力データの再利用リスクの図解",
-    ready: false,
+    ready: true,
   },
   "guides/ai-risks/risk-3": {
     file: "guides-ai-risks-risk-3.webp",
     alt: "ハルシネーションのリスクの図解",
-    ready: false,
+    ready: true,
   },
   "guides/ai-risks/risk-4": {
     file: "guides-ai-risks-risk-4.webp",
     alt: "著作権侵害リスクの図解",
-    ready: false,
+    ready: true,
   },
   "guides/ai-risks/risk-5": {
     file: "guides-ai-risks-risk-5.webp",
     alt: "プロンプトインジェクションのリスクの図解",
-    ready: false,
+    ready: true,
   },
 } as const satisfies Record<string, DiagramMeta>;
 
