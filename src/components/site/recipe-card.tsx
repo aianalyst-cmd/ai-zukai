@@ -24,8 +24,9 @@ export function RecipeCard({ recipe, index = 0 }: RecipeCardProps) {
       <div className="p-4 sm:p-5">
         <div className="mb-2 flex flex-wrap items-center gap-2">
           <span
-            className={`rounded-full border px-2.5 py-0.5 text-[0.7rem] font-bold ${genre.badgeClass}`}
+            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[0.7rem] font-bold ${genre.badgeClass}`}
           >
+            <span className={`h-1.5 w-1.5 rounded-full ${genre.dotClass}`} aria-hidden="true" />
             {genre.label}
           </span>
           <span className="text-[0.7rem] text-slate-500 dark:text-slate-400">

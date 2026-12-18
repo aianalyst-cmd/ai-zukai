@@ -19,7 +19,10 @@ export function RecipeArticleView({ recipe }: RecipeArticleViewProps) {
     <GuideShell title={recipe.title} description={recipe.summary}>
       <div className="space-y-8 text-sm leading-7 text-slate-700 dark:text-slate-200">
         <div className="flex flex-wrap items-center gap-2">
-          <span className={`rounded-full border px-2.5 py-0.5 text-[0.7rem] font-bold ${genre.badgeClass}`}>
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[0.7rem] font-bold ${genre.badgeClass}`}
+          >
+            <span className={`h-1.5 w-1.5 rounded-full ${genre.dotClass}`} aria-hidden="true" />
             {genre.label}
           </span>
           <span className="text-[0.7rem] text-slate-500 dark:text-slate-400">

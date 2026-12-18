@@ -1,46 +1,78 @@
 import type { DiagramKey } from "@/lib/diagrams";
 
-/** ジャンル別カラー（仕事=青 / 時短=緑 / 日常・学習・アイデア=アンバー） */
-export type RecipeGenre = "work" | "automation" | "daily";
+/**
+ * ジャンル（図解メーカーの4色と1対1対応）
+ * work=#2563eb(blue-600) / efficiency=#059669(emerald-600)
+ * daily=#d97706(amber-600) / mastery=#0f172a(slate-900)
+ */
+export type RecipeGenre = "work" | "efficiency" | "daily" | "mastery";
 
 export const RECIPE_GENRE_ORDER: readonly RecipeGenre[] = [
   "work",
-  "automation",
+  "efficiency",
   "daily",
+  "mastery",
 ] as const;
 
 export type RecipeGenreFilter = "all" | RecipeGenre;
 
-export const RECIPE_GENRE_META: Record<
-  RecipeGenre,
-  { label: string; shortLabel: string; badgeClass: string; barClass: string; filterClass: string }
-> = {
+export type RecipeGenreMeta = {
+  label: string;
+  shortLabel: string;
+  /** 図解メーカー側と共有するカラーコード */
+  hex: string;
+  badgeClass: string;
+  /** バッジ・ピル内の色ドット */
+  dotClass: string;
+  barClass: string;
+  filterClass: string;
+};
+
+export const RECIPE_GENRE_META: Record<RecipeGenre, RecipeGenreMeta> = {
   work: {
     label: "仕事・事務",
     shortLabel: "仕事",
+    hex: "#2563eb",
     badgeClass:
-      "border-blue-500/30 bg-blue-500/10 text-blue-700 dark:border-blue-400/40 dark:bg-blue-500/20 dark:text-blue-200",
-    barClass: "bg-blue-600 dark:bg-blue-500",
+      "border-blue-600/40 bg-blue-600/10 text-blue-700 dark:border-blue-500/50 dark:bg-blue-600/20 dark:text-blue-200",
+    dotClass: "bg-blue-600",
+    barClass: "bg-blue-600",
     filterClass:
-      "border-blue-500/40 data-[active=true]:bg-blue-600 data-[active=true]:text-white dark:data-[active=true]:bg-blue-500",
+      "border-blue-600/40 data-[active=true]:border-blue-600 data-[active=true]:bg-blue-600 data-[active=true]:text-white",
   },
-  automation: {
+  efficiency: {
     label: "時短・自動化",
     shortLabel: "時短",
+    hex: "#059669",
     badgeClass:
-      "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:border-emerald-400/40 dark:bg-emerald-500/20 dark:text-emerald-200",
-    barClass: "bg-emerald-600 dark:bg-emerald-500",
+      "border-emerald-600/40 bg-emerald-600/10 text-emerald-700 dark:border-emerald-500/50 dark:bg-emerald-600/20 dark:text-emerald-200",
+    dotClass: "bg-emerald-600",
+    barClass: "bg-emerald-600",
     filterClass:
-      "border-emerald-500/40 data-[active=true]:bg-emerald-600 data-[active=true]:text-white dark:data-[active=true]:bg-emerald-500",
+      "border-emerald-600/40 data-[active=true]:border-emerald-600 data-[active=true]:bg-emerald-600 data-[active=true]:text-white",
   },
   daily: {
-    label: "日常・学習・アイデア",
-    shortLabel: "日常・学習",
+    label: "日常・学習",
+    shortLabel: "日常",
+    hex: "#d97706",
     badgeClass:
-      "border-amber-500/30 bg-amber-500/10 text-amber-800 dark:border-amber-400/40 dark:bg-amber-500/20 dark:text-amber-200",
-    barClass: "bg-amber-500 dark:bg-amber-400",
+      "border-amber-600/40 bg-amber-600/10 text-amber-800 dark:border-amber-500/50 dark:bg-amber-600/20 dark:text-amber-200",
+    dotClass: "bg-amber-600",
+    barClass: "bg-amber-600",
     filterClass:
-      "border-amber-500/40 data-[active=true]:bg-amber-500 data-[active=true]:text-white dark:data-[active=true]:bg-amber-500",
+      "border-amber-600/40 data-[active=true]:border-amber-600 data-[active=true]:bg-amber-600 data-[active=true]:text-white",
+  },
+  mastery: {
+    label: "応用・まとめ",
+    shortLabel: "応用",
+    hex: "#0f172a",
+    // ダークモードは背景と同系色になるため、明るい枠線で輪郭を確保する
+    badgeClass:
+      "border-slate-900/40 bg-slate-900/10 text-slate-900 dark:border-slate-400/60 dark:bg-slate-950 dark:text-slate-100",
+    dotClass: "bg-slate-900 ring-1 ring-slate-400/70",
+    barClass: "bg-slate-900 dark:bg-slate-950",
+    filterClass:
+      "border-slate-900/40 data-[active=true]:border-slate-900 data-[active=true]:bg-slate-900 data-[active=true]:text-white dark:border-slate-400/60 dark:data-[active=true]:border-slate-300 dark:data-[active=true]:bg-slate-950",
   },
 };
 
@@ -117,7 +149,7 @@ export const RECIPES: readonly Recipe[] = [
     slug: "few-shot-email",
     title: "お手本メールで返信文を量産するフューショット術",
     summary: "良い例を2〜3個見せるだけで、社内トーンに近い文面が安定します。",
-    genre: "automation",
+    genre: "mastery",
     readingMinutes: 5,
     heroDiagramKey: "recipes/few-shot-email",
     intro:
@@ -160,7 +192,7 @@ export const RECIPES: readonly Recipe[] = [
     slug: "safe-input-checklist",
     title: "情報漏洩を防ぐ「入れていい？」チェックリスト",
     summary: "シャドーAIを防ぎつつ、安全に使い始めるための実践チェック。",
-    genre: "daily",
+    genre: "mastery",
     readingMinutes: 4,
     heroDiagramKey: "recipes/safe-input-checklist",
     intro:
@@ -239,7 +271,7 @@ export const RECIPES: readonly Recipe[] = [
     slug: "long-text-summary",
     title: "長文・記事・資料を1分で要点化する要約プロンプト",
     summary: "結論・根拠・次アクションに圧縮。読み込み時間を一気に短縮します。",
-    genre: "automation",
+    genre: "efficiency",
     readingMinutes: 4,
     heroDiagramKey: "recipes/long-text-summary",
     intro:
@@ -406,7 +438,7 @@ export const RECIPES: readonly Recipe[] = [
     slug: "spreadsheet-data-cleanup",
     title: "表計算・データ整形をルール化して指示するプロンプト",
     summary: "列の揃え方・欠損の扱い・出力形式を先に固定。手作業の整形を短縮します。",
-    genre: "automation",
+    genre: "efficiency",
     readingMinutes: 4,
     heroDiagramKey: "recipes/spreadsheet-data-cleanup",
     intro:
@@ -449,7 +481,7 @@ export const RECIPES: readonly Recipe[] = [
     slug: "research-compare-memo",
     title: "調査・比較メモの高速たたき台を作る",
     summary: "比較軸・長所短所・未確認点まで。リサーチの初速を上げます。",
-    genre: "automation",
+    genre: "efficiency",
     readingMinutes: 5,
     heroDiagramKey: "recipes/research-compare-memo",
     intro:
@@ -597,8 +629,9 @@ export function countRecipesByGenre(
   const counts: Record<RecipeGenreFilter, number> = {
     all: recipes.length,
     work: 0,
-    automation: 0,
+    efficiency: 0,
     daily: 0,
+    mastery: 0,
   };
   for (const recipe of recipes) {
     counts[recipe.genre] += 1;
