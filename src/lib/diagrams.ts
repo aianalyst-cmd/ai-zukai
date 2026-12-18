@@ -88,19 +88,19 @@ export const DIAGRAMS = {
     ready: true,
   },
   "recipes/research-compare-memo": {
-    file: "recipes-research-compare-memo-1.webp",
+    file: "research-compare-memo.webp",
     alt: "調査・比較メモのたたき台作成の図解",
-    ready: false,
+    ready: true,
   },
   "recipes/beginner-explain-topic": {
-    file: "recipes-beginner-explain-topic-1.webp",
+    file: "beginner-explain-topic.webp",
     alt: "難解テーマの初学者向け解説の図解",
-    ready: false,
+    ready: true,
   },
   "recipes/weekend-plan-simulator": {
-    file: "recipes-weekend-plan-simulator-1.webp",
+    file: "weekend-plan-simulator.webp",
     alt: "献立・旅行・休日プランの条件別シミュレーション図解",
-    ready: false,
+    ready: true,
   },
   // --- 実践ガイド: 業務効率化テクニック ---
   "guides/productivity-techniques/technique-1": {
