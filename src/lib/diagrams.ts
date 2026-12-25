@@ -132,6 +132,46 @@ export const DIAGRAMS = {
     alt: "項目構成から伏せ字・仮名化ルール表と入力前確認シートを作る図解",
     ready: true,
   },
+  "recipes/apology-email-draft": {
+    file: "apology-email-draft-prompt.webp",
+    alt: "クレーム・お詫びメールの一次草案を作る図解",
+    ready: true,
+  },
+  "recipes/data-privacy-maskin": {
+    file: "guides-ai-risks-risk-2.webp",
+    alt: "項目構成から伏せ字・仮名化ルール表と入力前確認シートを作る図解",
+    ready: false,
+  },
+  "recipes/data-privacy-maskin": {
+    file: "guides-ai-risks-risk-2.webp",
+    alt: "項目構成から伏せ字・仮名化ルール表と入力前確認シートを作る図解",
+    ready: false,
+  },
+  "recipes/data-privacy-maskin": {
+    file: "guides-ai-risks-risk-2.webp",
+    alt: "項目構成から伏せ字・仮名化ルール表と入力前確認シートを作る図解",
+    ready: false,
+  },
+  "recipes/data-privacy-maskin": {
+    file: "guides-ai-risks-risk-2.webp",
+    alt: "項目構成から伏せ字・仮名化ルール表と入力前確認シートを作る図解",
+    ready: false,
+  },
+  "recipes/data-privacy-maskin": {
+    file: "guides-ai-risks-risk-2.webp",
+    alt: "項目構成から伏せ字・仮名化ルール表と入力前確認シートを作る図解",
+    ready: false,
+  },
+  "recipes/data-privacy-maskin": {
+    file: "guides-ai-risks-risk-2.webp",
+    alt: "項目構成から伏せ字・仮名化ルール表と入力前確認シートを作る図解",
+    ready: false,
+  },
+  "recipes/data-privacy-maskin": {
+    file: "guides-ai-risks-risk-2.webp",
+    alt: "項目構成から伏せ字・仮名化ルール表と入力前確認シートを作る図解",
+    ready: false,
+  },
   // --- 実践ガイド: 業務効率化テクニック ---
   "guides/productivity-techniques/technique-1": {
     file: "guides-productivity-techniques-technique-1.webp",
