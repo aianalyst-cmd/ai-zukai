@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideTocAccordion, type GuideTocItem } from "@/components/GuideTocAccordion";
+import { AffiliateCard } from "@/components/site/affiliate-card";
 import { GuideShell } from "@/components/site/guide-shell";
+import { DMM_AI_CAMP_HTML } from "@/lib/affiliates";
 import { GUIDES, guideAnchorId, guidePath } from "@/lib/guides";
 import { DICTIONARY_NAME, SITE_NAME } from "@/lib/site-brand";
 
@@ -82,6 +84,9 @@ export default function GuidesIndexPage() {
             </li>
           </ul>
         </aside>
+
+        {/* アフィリエイト広告（1箇所のみ）。未設定時は何も表示されない */}
+        <AffiliateCard rawHtml={DMM_AI_CAMP_HTML} />
       </div>
     </GuideShell>
   );
