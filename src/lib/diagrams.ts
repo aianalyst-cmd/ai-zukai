@@ -142,32 +142,32 @@ export const DIAGRAMS = {
     alt: "項目構成から伏せ字・仮名化ルール表と入力前確認シートを作る図解",
     ready: false,
   },
-  "recipes/data-privacy-maskin": {
+  "recipes/data-privacy-maskn": {
     file: "guides-ai-risks-risk-2.webp",
     alt: "項目構成から伏せ字・仮名化ルール表と入力前確認シートを作る図解",
     ready: false,
   },
-  "recipes/data-privacy-maskin": {
+  "recipes/data-privacy-masin": {
     file: "guides-ai-risks-risk-2.webp",
     alt: "項目構成から伏せ字・仮名化ルール表と入力前確認シートを作る図解",
     ready: false,
   },
-  "recipes/data-privacy-maskin": {
+  "recipes/data-privacy-makin": {
     file: "guides-ai-risks-risk-2.webp",
     alt: "項目構成から伏せ字・仮名化ルール表と入力前確認シートを作る図解",
     ready: false,
   },
-  "recipes/data-privacy-maskin": {
+  "recipes/data-privacy-mskin": {
     file: "guides-ai-risks-risk-2.webp",
     alt: "項目構成から伏せ字・仮名化ルール表と入力前確認シートを作る図解",
     ready: false,
   },
-  "recipes/data-privacy-maskin": {
+  "recipes/data-privacy-askin": {
     file: "guides-ai-risks-risk-2.webp",
     alt: "項目構成から伏せ字・仮名化ルール表と入力前確認シートを作る図解",
     ready: false,
   },
-  "recipes/data-privacy-maskin": {
+  "recipes/data-privacymaskin": {
     file: "guides-ai-risks-risk-2.webp",
     alt: "項目構成から伏せ字・仮名化ルール表と入力前確認シートを作る図解",
     ready: false,
