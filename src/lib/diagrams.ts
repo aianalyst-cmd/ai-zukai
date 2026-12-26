@@ -137,39 +137,34 @@ export const DIAGRAMS = {
     alt: "クレーム・お詫びメールの一次草案を作る図解",
     ready: true,
   },
-  "recipes/data-privacy-maskin": {
-    file: "guides-ai-risks-risk-2.webp",
-    alt: "項目構成から伏せ字・仮名化ルール表と入力前確認シートを作る図解",
+  "recipes/multi-pdf-diff-compare": {
+    file: "multi-pdf-diff-compare.webp",
+    alt: "複数PDFの横断比較と差分抽出の図解",
+    ready: true,
+  },
+  "recipes/flashcard-review-schedule": {
+    file: "flashcard-review-schedule.webp",
+    alt: "暗記カードと復習計画を作る3手順の図解",
     ready: false,
   },
-  "recipes/data-privacy-maskn": {
-    file: "guides-ai-risks-risk-2.webp",
-    alt: "項目構成から伏せ字・仮名化ルール表と入力前確認シートを作る図解",
+  "recipes/internal-faq-cited-answer": {
+    file: "internal-faq-cited-answer.webp",
+    alt: "社内FAQ・規定の根拠つき回答を作る図解",
     ready: false,
   },
-  "recipes/data-privacy-masin": {
-    file: "guides-ai-risks-risk-2.webp",
-    alt: "項目構成から伏せ字・仮名化ルール表と入力前確認シートを作る図解",
+  "recipes/csv-memo-typo-missing-check": {
+    file: "csv-memo-typo-missing-check.webp",
+    alt: "CSV・メモの表記ゆれと欠損を洗う図解",
     ready: false,
   },
-  "recipes/data-privacy-makin": {
-    file: "guides-ai-risks-risk-2.webp",
-    alt: "項目構成から伏せ字・仮名化ルール表と入力前確認シートを作る図解",
+  "recipes/error-analysis-review-note": {
+    file: "error-analysis-review-note.webp",
+    alt: "誤答原因を分解するAI復習ノート3手順の図解",
     ready: false,
   },
-  "recipes/data-privacy-mskin": {
-    file: "guides-ai-risks-risk-2.webp",
-    alt: "項目構成から伏せ字・仮名化ルール表と入力前確認シートを作る図解",
-    ready: false,
-  },
-  "recipes/data-privacy-askin": {
-    file: "guides-ai-risks-risk-2.webp",
-    alt: "項目構成から伏せ字・仮名化ルール表と入力前確認シートを作る図解",
-    ready: false,
-  },
-  "recipes/data-privacymaskin": {
-    file: "guides-ai-risks-risk-2.webp",
-    alt: "項目構成から伏せ字・仮名化ルール表と入力前確認シートを作る図解",
+  "recipes/ai-human-boundary-blueprint": {
+    file: "ai-human-boundary-blueprint.webp",
+    alt: "AIに任せる業務と人間確認の線引き設計図の図解",
     ready: false,
   },
   // --- 実践ガイド: 業務効率化テクニック ---
