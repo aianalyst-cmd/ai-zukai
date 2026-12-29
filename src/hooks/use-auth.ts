@@ -34,6 +34,29 @@ function toProfile(user: User | null): AuthProfile | null {
   };
 }
 
+/** 保存済みセッションがあるときだけ Supabase を読む（未ログインの初回表示では読まない） */
+function hasStoredAuthSession(): boolean {
+  try {
+    for (let index = 0; index < localStorage.length; index += 1) {
+      const key = localStorage.key(index);
+      if (key && key.startsWith("sb-") && key.includes("auth-token")) return true;
+    }
+  } catch {
+    return false;
+  }
+  return false;
+}
+
+function scheduleIdle(task: () => void): () => void {
+  const idle = window.requestIdleCallback;
+  if (typeof idle === "function") {
+    const id = idle(() => task(), { timeout: 2000 });
+    return () => window.cancelIdleCallback(id);
+  }
+  const id = window.setTimeout(task, 1);
+  return () => window.clearTimeout(id);
+}
+
 export function useAuth() {
   const [user, setUser] = useState<AuthProfile | null>(null);
   const [authReady, setAuthReady] = useState(false);
@@ -42,33 +65,44 @@ export function useAuth() {
     let cancelled = false;
     let unsubscribe = () => {};
 
-    // 初回描画後に認証クライアントを読み込み、初期バンドルから外す
-    void import("@/lib/supabase/client")
-      .then(({ getSupabase }) => {
-        if (cancelled) return;
-        const supabase = getSupabase();
+    // 未ログインなら SDK（約245KB）を読まず、進捗は localStorage 側で扱う
+    if (!hasStoredAuthSession()) {
+      setAuthReady(true);
+      return;
+    }
 
-        void supabase.auth.getSession().then(({ data }) => {
+    const startAuth = () => {
+      void import("@/lib/supabase/client")
+        .then(({ getSupabase }) => {
           if (cancelled) return;
-          setUser(toProfile(data.session?.user ?? null));
-          setAuthReady(true);
-        });
+          const supabase = getSupabase();
 
-        const {
-          data: { subscription },
-        } = supabase.auth.onAuthStateChange((_event, session) => {
-          setUser(toProfile(session?.user ?? null));
-          setAuthReady(true);
-        });
+          void supabase.auth.getSession().then(({ data }) => {
+            if (cancelled) return;
+            setUser(toProfile(data.session?.user ?? null));
+            setAuthReady(true);
+          });
 
-        unsubscribe = () => subscription.unsubscribe();
-      })
-      .catch(() => {
-        if (!cancelled) setAuthReady(true);
-      });
+          const {
+            data: { subscription },
+          } = supabase.auth.onAuthStateChange((_event, session) => {
+            setUser(toProfile(session?.user ?? null));
+            setAuthReady(true);
+          });
+
+          unsubscribe = () => subscription.unsubscribe();
+        })
+        .catch(() => {
+          if (!cancelled) setAuthReady(true);
+        });
+    };
+
+    // ハイドレーション直後の長時間タスクを避ける
+    const cancelIdle = scheduleIdle(startAuth);
 
     return () => {
       cancelled = true;
+      cancelIdle();
       unsubscribe();
     };
   }, []);

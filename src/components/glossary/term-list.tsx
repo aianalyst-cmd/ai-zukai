@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import { TermCard } from "@/components/glossary/term-card";
 import type { GlossaryTerm } from "@/types/glossary";
 
@@ -32,6 +33,9 @@ export function TermList({
   onEdit,
   onDelete,
 }: TermListProps) {
+  const favoriteSet = useMemo(() => new Set(favoriteIds), [favoriteIds]);
+  const readSet = useMemo(() => new Set(readIds), [readIds]);
+
   if (items.length === 0) return empty;
 
   return (
@@ -40,8 +44,8 @@ export function TermList({
         <TermCard
           key={`${keyPrefix}-${item.id}`}
           item={item}
-          isFavorite={favoriteIds.includes(item.id)}
-          isRead={readIds.includes(item.id)}
+          isFavorite={favoriteSet.has(item.id)}
+          isRead={readSet.has(item.id)}
           isAdmin={isAdmin}
           isLoggedIn={isLoggedIn}
           onToggleFavorite={onToggleFavorite}

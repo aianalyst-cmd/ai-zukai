@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { startTransition, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/hooks/use-auth";
 import {
@@ -58,6 +58,16 @@ function openShare(text: string) {
   if (popup) popup.opener = null;
 }
 
+function scheduleIdle(task: () => void): () => void {
+  const idle = window.requestIdleCallback;
+  if (typeof idle === "function") {
+    const id = idle(() => task(), { timeout: 2500 });
+    return () => window.cancelIdleCallback(id);
+  }
+  const id = window.setTimeout(task, 1);
+  return () => window.clearTimeout(id);
+}
+
 export function useGlossary(
   initialTerms: GlossaryTerm[] = [],
   initialCategory: CategoryFilter = "all",
@@ -109,16 +119,22 @@ export function useGlossary(
 
       if (!userId) {
         if (cancelled) return;
-        setFavoriteIds(readNumbers(STORAGE_KEYS.favorites).filter((id) => validIds.has(id)));
-        setReadIds(readNumbers(STORAGE_KEYS.read).filter((id) => validIds.has(id)));
+        const favoriteIds = readNumbers(STORAGE_KEYS.favorites).filter((id) => validIds.has(id));
+        const readIds = readNumbers(STORAGE_KEYS.read).filter((id) => validIds.has(id));
+        startTransition(() => {
+          setFavoriteIds(favoriteIds);
+          setReadIds(readIds);
+        });
         return;
       }
 
       try {
         const progress = await fetchUserProgress(userId);
         if (cancelled) return;
-        setFavoriteIds(progress.favoriteIds.filter((id) => validIds.has(id)));
-        setReadIds(progress.readIds.filter((id) => validIds.has(id)));
+        startTransition(() => {
+          setFavoriteIds(progress.favoriteIds.filter((id) => validIds.has(id)));
+          setReadIds(progress.readIds.filter((id) => validIds.has(id)));
+        });
       } catch (error) {
         if (cancelled) return;
         console.error(error);
@@ -146,15 +162,18 @@ export function useGlossary(
 
   useEffect(() => {
     if (!ready) return;
-    const scriptId = "seo-json-ld";
-    let script = document.getElementById(scriptId) as HTMLScriptElement | null;
-    if (!script) {
-      script = document.createElement("script");
-      script.id = scriptId;
-      script.type = "application/ld+json";
-      document.head.appendChild(script);
-    }
-    script.text = faqJsonLd(terms);
+    // 全用語の FAQ JSON-LD 生成は初回描画後のアイドル時に回す
+    return scheduleIdle(() => {
+      const scriptId = "seo-json-ld";
+      let script = document.getElementById(scriptId) as HTMLScriptElement | null;
+      if (!script) {
+        script = document.createElement("script");
+        script.id = scriptId;
+        script.type = "application/ld+json";
+        document.head.appendChild(script);
+      }
+      script.text = faqJsonLd(terms);
+    });
   }, [ready, terms]);
 
   const total = terms.length;
