@@ -10,6 +10,31 @@ const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
 });
 
+// gpt-5.4-mini は推論の既定が none のため、temperature 0.7 をそのまま使える
+const QUIZ_MODEL = "gpt-5.4-mini";
+
+function describeQuizError(error: unknown) {
+  if (!error || typeof error !== "object") {
+    return { message: String(error) };
+  }
+
+  const err = error as {
+    name?: string;
+    status?: number;
+    code?: string | null;
+    type?: string | null;
+    message?: string;
+  };
+
+  return {
+    name: err.name,
+    status: err.status,
+    code: err.code,
+    type: err.type,
+    message: err.message,
+  };
+}
+
 function isQuizQuestion(value: unknown): value is QuizQuestion {
   if (!value || typeof value !== "object") return false;
   const quiz = value as Record<string, unknown>;
@@ -28,25 +53,29 @@ function isQuizQuestion(value: unknown): value is QuizQuestion {
 
 export async function POST(request: Request) {
   if (!process.env.OPENAI_API_KEY) {
+    console.error("[quiz] OPENAI_API_KEY is missing");
     return NextResponse.json({ error: "OPENAI_API_KEY が設定されていません。" }, { status: 500 });
   }
 
   const accessToken = getBearerToken(request);
   if (!accessToken) {
+    console.error("[quiz] missing bearer token");
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   let user;
   try {
     user = await getUserFromAccessToken(accessToken);
-  } catch {
+  } catch (error) {
+    console.error("[quiz] access token rejected", describeQuizError(error));
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   let body: QuizRequestBody;
   try {
     body = (await request.json()) as QuizRequestBody;
-  } catch {
+  } catch (error) {
+    console.error("[quiz] request body is not valid JSON", describeQuizError(error));
     return NextResponse.json({ error: "リクエスト形式が不正です。" }, { status: 400 });
   }
 
@@ -64,7 +93,7 @@ export async function POST(request: Request) {
   try {
     currentCount = await getDailyUsageCount(supabase, user.id, usageDate);
   } catch (error) {
-    console.error("ai_usage fetch failed", error);
+    console.error("[quiz] ai_usage fetch failed", describeQuizError(error));
     return NextResponse.json({ error: "利用回数の確認に失敗しました。" }, { status: 500 });
   }
 
@@ -77,10 +106,8 @@ export async function POST(request: Request) {
 
   try {
     const completion = await openai.chat.completions.create({
-      model: "gpt-6-luna",
+      model: QUIZ_MODEL,
       response_format: { type: "json_object" },
-      // gpt-6-luna は推論オン時に temperature の既定値以外を拒否するため、推論を切って従来の 0.7 を維持する
-      reasoning_effort: "none",
       temperature: 0.7,
       messages: [
         {
@@ -103,18 +130,36 @@ export async function POST(request: Request) {
 
     const content = completion.choices[0]?.message?.content;
     if (!content) {
+      console.error("[quiz] empty model content", {
+        model: QUIZ_MODEL,
+        finishReason: completion.choices[0]?.finish_reason ?? null,
+      });
       return NextResponse.json({ error: "クイズの生成に失敗しました。" }, { status: 502 });
     }
 
-    const parsed = JSON.parse(content) as unknown;
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(content) as unknown;
+    } catch (error) {
+      console.error("[quiz] model content is not valid JSON", {
+        model: QUIZ_MODEL,
+        ...describeQuizError(error),
+      });
+      return NextResponse.json({ error: "クイズの生成中にエラーが発生しました。" }, { status: 500 });
+    }
+
     if (!isQuizQuestion(parsed)) {
+      console.error("[quiz] model content has an unexpected shape", {
+        model: QUIZ_MODEL,
+        keys: parsed && typeof parsed === "object" ? Object.keys(parsed) : typeof parsed,
+      });
       return NextResponse.json({ error: "生成結果の形式が不正です。" }, { status: 502 });
     }
 
     try {
       await incrementDailyUsage(supabase, user.id, usageDate, currentCount);
     } catch (error) {
-      console.error("ai_usage increment failed", error);
+      console.error("[quiz] ai_usage increment failed", describeQuizError(error));
       return NextResponse.json({ error: "利用回数の更新に失敗しました。" }, { status: 500 });
     }
 
@@ -127,7 +172,10 @@ export async function POST(request: Request) {
 
     return NextResponse.json(quiz);
   } catch (error) {
-    console.error("quiz generation failed", error);
+    console.error("[quiz] generation failed", {
+      model: QUIZ_MODEL,
+      ...describeQuizError(error),
+    });
     return NextResponse.json({ error: "クイズの生成中にエラーが発生しました。" }, { status: 500 });
   }
 }
