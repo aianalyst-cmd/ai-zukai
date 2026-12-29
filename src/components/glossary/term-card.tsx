@@ -1,11 +1,16 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useState } from "react";
-import { TermQuizModal } from "@/components/glossary/term-quiz-modal";
 import { ReferenceLink } from "@/components/site/reference-link";
 import { summaryCopyText } from "@/lib/glossary";
 import type { GlossaryTerm } from "@/types/glossary";
+
+const TermQuizModal = dynamic(
+  () => import("@/components/glossary/term-quiz-modal").then((mod) => mod.TermQuizModal),
+  { ssr: false },
+);
 
 type TermCardProps = {
   item: GlossaryTerm;
@@ -192,12 +197,14 @@ export function TermCard({
         </div>
       </div>
 
-      <TermQuizModal
-        term={item}
-        open={quizOpen}
-        onClose={() => setQuizOpen(false)}
-        onCorrect={onMarkRead}
-      />
+      {quizOpen ? (
+        <TermQuizModal
+          term={item}
+          open={quizOpen}
+          onClose={() => setQuizOpen(false)}
+          onCorrect={onMarkRead}
+        />
+      ) : null}
     </article>
   );
 }

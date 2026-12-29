@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense } from "react";
-import { AdminPanel } from "@/components/glossary/admin-panel";
+import dynamic from "next/dynamic";
 import { CategoryUrlSync } from "@/components/glossary/category-url-sync";
 import { FavoritesSection } from "@/components/glossary/favorites-section";
 import { GlossaryFilters } from "@/components/glossary/glossary-filters";
@@ -14,6 +14,11 @@ import { useGlossary } from "@/hooks/use-glossary";
 import type { Recipe } from "@/lib/recipes";
 import { DICTIONARY_NAME } from "@/lib/site-brand";
 import type { CategoryFilter, GlossaryTerm } from "@/types/glossary";
+
+const AdminPanel = dynamic(
+  () => import("@/components/glossary/admin-panel").then((mod) => mod.AdminPanel),
+  { ssr: false },
+);
 
 type GlossaryAppProps = {
   initialTerms: GlossaryTerm[];

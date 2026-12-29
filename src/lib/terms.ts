@@ -1,6 +1,10 @@
 import type { PostgrestError } from "@supabase/supabase-js";
-import { getSupabase } from "@/lib/supabase/client";
 import type { GlossaryTerm, TermInsert } from "@/types/glossary";
+
+async function getClient() {
+  const { getSupabase } = await import("@/lib/supabase/client");
+  return getSupabase();
+}
 
 /**
  * terms テーブル実在カラム:
@@ -71,7 +75,7 @@ function toWriteRow(input: TermInsert) {
 }
 
 export async function fetchTerms(): Promise<GlossaryTerm[]> {
-  const { data, error } = await getSupabase()
+  const { data, error } = await (await getClient())
     .from("terms")
     .select("*")
     .order("id", { ascending: true });
@@ -85,7 +89,7 @@ export async function fetchTerms(): Promise<GlossaryTerm[]> {
 }
 
 export async function insertTerm(input: TermInsert): Promise<GlossaryTerm> {
-  const { data, error } = await getSupabase()
+  const { data, error } = await (await getClient())
     .from("terms")
     .insert(toWriteRow(input))
     .select("*")
@@ -105,7 +109,7 @@ export async function insertTerm(input: TermInsert): Promise<GlossaryTerm> {
 }
 
 export async function updateTerm(id: number, input: TermInsert): Promise<GlossaryTerm> {
-  const { data, error } = await getSupabase()
+  const { data, error } = await (await getClient())
     .from("terms")
     .update(toWriteRow(input))
     .eq("id", id)
@@ -130,7 +134,7 @@ export async function updateTerm(id: number, input: TermInsert): Promise<Glossar
 }
 
 export async function deleteTermById(id: number): Promise<void> {
-  const { data, error } = await getSupabase().from("terms").delete().eq("id", id).select("id");
+  const { data, error } = await (await getClient()).from("terms").delete().eq("id", id).select("id");
 
   if (error) {
     logTermsError("delete", error);

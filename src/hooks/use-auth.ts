@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
-import { getSupabase } from "@/lib/supabase/client";
 
 export type AuthProfile = {
   id: string;
@@ -40,32 +39,44 @@ export function useAuth() {
   const [authReady, setAuthReady] = useState(false);
 
   useEffect(() => {
-    const supabase = getSupabase();
     let cancelled = false;
+    let unsubscribe = () => {};
 
-    void supabase.auth.getSession().then(({ data }) => {
-      if (cancelled) return;
-      setUser(toProfile(data.session?.user ?? null));
-      setAuthReady(true);
-    });
+    // 初回描画後に認証クライアントを読み込み、初期バンドルから外す
+    void import("@/lib/supabase/client")
+      .then(({ getSupabase }) => {
+        if (cancelled) return;
+        const supabase = getSupabase();
 
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(toProfile(session?.user ?? null));
-      setAuthReady(true);
-    });
+        void supabase.auth.getSession().then(({ data }) => {
+          if (cancelled) return;
+          setUser(toProfile(data.session?.user ?? null));
+          setAuthReady(true);
+        });
+
+        const {
+          data: { subscription },
+        } = supabase.auth.onAuthStateChange((_event, session) => {
+          setUser(toProfile(session?.user ?? null));
+          setAuthReady(true);
+        });
+
+        unsubscribe = () => subscription.unsubscribe();
+      })
+      .catch(() => {
+        if (!cancelled) setAuthReady(true);
+      });
 
     return () => {
       cancelled = true;
-      subscription.unsubscribe();
+      unsubscribe();
     };
   }, []);
 
   async function signInWithGoogle() {
-    const supabase = getSupabase();
+    const { getSupabase } = await import("@/lib/supabase/client");
     const redirectTo = `${window.location.origin}/auth/callback`;
-    const { error } = await supabase.auth.signInWithOAuth({
+    const { error } = await getSupabase().auth.signInWithOAuth({
       provider: "google",
       options: { redirectTo },
     });
@@ -75,6 +86,7 @@ export function useAuth() {
   }
 
   async function signOut() {
+    const { getSupabase } = await import("@/lib/supabase/client");
     const { error } = await getSupabase().auth.signOut();
     if (error) {
       throw new Error(error.message);

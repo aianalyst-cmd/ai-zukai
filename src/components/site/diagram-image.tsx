@@ -31,7 +31,8 @@ export function DiagramImage({
   const diagram = resolveDiagram(diagramKey);
   if (!diagram) return null;
 
-  const loading = index === 0 ? "eager" : "lazy";
+  const isFirst = index === 0;
+  const loading = isFirst ? "eager" : "lazy";
 
   return (
     <figure className={`my-4 ${className}`.trim()}>
@@ -41,6 +42,7 @@ export function DiagramImage({
         width={DIAGRAM_WIDTH}
         height={DIAGRAM_HEIGHT}
         loading={loading}
+        fetchPriority={isFirst ? "high" : "low"}
         sizes="(max-width: 768px) 100vw, 720px"
         className="h-auto w-full rounded-lg border border-slate-200 bg-slate-100 object-cover dark:border-slate-700 dark:bg-slate-900"
       />

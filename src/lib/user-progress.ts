@@ -1,5 +1,3 @@
-import { getSupabase } from "@/lib/supabase/client";
-
 export type UserProgressRow = {
   user_id: string;
   term_id: number;
@@ -44,8 +42,13 @@ export function isIgnorableProgressError(error: unknown): boolean {
   );
 }
 
+async function getClient() {
+  const { getSupabase } = await import("@/lib/supabase/client");
+  return getSupabase();
+}
+
 export async function fetchUserProgress(userId: string): Promise<UserProgressState> {
-  const { data, error } = await getSupabase()
+  const { data, error } = await (await getClient())
     .from("user_progress")
     .select("term_id, is_favorite, is_understood")
     .eq("user_id", userId);
@@ -68,7 +71,7 @@ export async function fetchUserProgress(userId: string): Promise<UserProgressSta
 }
 
 async function termExistsInDatabase(termId: number): Promise<boolean> {
-  const { data, error } = await getSupabase().from("terms").select("id").eq("id", termId).maybeSingle();
+  const { data, error } = await (await getClient()).from("terms").select("id").eq("id", termId).maybeSingle();
   if (error) {
     throw new Error(error.message);
   }
@@ -93,7 +96,7 @@ export async function upsertUserProgress(
   const exists = await termExistsInDatabase(row.term_id);
   if (!exists) return;
 
-  const { error } = await getSupabase().from("user_progress").upsert(row, {
+  const { error } = await (await getClient()).from("user_progress").upsert(row, {
     onConflict: "user_id,term_id",
   });
 
