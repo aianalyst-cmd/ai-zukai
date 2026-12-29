@@ -77,8 +77,10 @@ export async function POST(request: Request) {
 
   try {
     const completion = await openai.chat.completions.create({
-      model: "gpt-4o-mini",
+      model: "gpt-6-luna",
       response_format: { type: "json_object" },
+      // gpt-6-luna は推論オン時に temperature の既定値以外を拒否するため、推論を切って従来の 0.7 を維持する
+      reasoning_effort: "none",
       temperature: 0.7,
       messages: [
         {
